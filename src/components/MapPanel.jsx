@@ -16,7 +16,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { LEVELS, RISK_COLORS } from "../lib/risk.js";
-import { duration, timeText } from "../lib/places.js";
+import { assetPath, duration, timeText } from "../lib/places.js";
 import { examplePair } from "../lib/planner.js";
 import { pointAt } from "../lib/geometry.js";
 
@@ -251,7 +251,7 @@ export default function MapPanel({ trip, active, onSelect, focusPoint }) {
       }).addTo(group);
     let street = null;
     if (region) {
-      L.imageOverlay("/example/rockies.jpg", terrainBounds, {
+      L.imageOverlay(assetPath("example/rockies.jpg"), terrainBounds, {
         pane: "tilePane",
         className: "terrain-image",
         attribution:

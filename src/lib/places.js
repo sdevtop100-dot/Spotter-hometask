@@ -2,11 +2,19 @@ export const DENVER = {label:"Denver, CO", name:"Denver", region:"Colorado", cou
 export const SALT_LAKE = {label:"Salt Lake City, UT", name:"Salt Lake City", region:"Utah", country:"US", zone:"America/Denver", coord:[40.7608,-111.8910]};
 const states = Object.fromEntries("AL Alabama|AK Alaska|AZ Arizona|AR Arkansas|CA California|CO Colorado|CT Connecticut|DE Delaware|DC District of Columbia|FL Florida|GA Georgia|HI Hawaii|ID Idaho|IL Illinois|IN Indiana|IA Iowa|KS Kansas|KY Kentucky|LA Louisiana|ME Maine|MD Maryland|MA Massachusetts|MI Michigan|MN Minnesota|MS Mississippi|MO Missouri|MT Montana|NE Nebraska|NV Nevada|NH New Hampshire|NJ New Jersey|NM New Mexico|NY New York|NC North Carolina|ND North Dakota|OH Ohio|OK Oklahoma|OR Oregon|PA Pennsylvania|RI Rhode Island|SC South Carolina|SD South Dakota|TN Tennessee|TX Texas|UT Utah|VT Vermont|VA Virginia|WA Washington|WV West Virginia|WI Wisconsin|WY Wyoming".split("|").map(p => [p.slice(3), p.slice(0, 2)]));
 export async function api(service, data, signal) {
+  if (import.meta.env?.MODE === "pages") {
+    const { publicRequest } = await import("./preview.js");
+    return publicRequest(service, data, signal);
+  }
   const response = await fetch("/api/" + service + "/", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data), signal});
   let result;
   try { result = await response.json(); } catch { throw new Error("The planning service is unavailable. Please try again."); }
   if (!response.ok) throw new Error(result.error || "The provider could not complete this request.");
   return result;
+}
+
+export function assetPath(filename) {
+  return (import.meta.env?.BASE_URL || "/") + filename;
 }
 
 export async function findPlaces(query, signal) {

@@ -1,4 +1,4 @@
-import { api, DENVER, SALT_LAKE } from "./places.js";
+import { api, assetPath, DENVER, SALT_LAKE } from "./places.js";
 import { checkpoints, distance, distinctRoute, indexRoute, normalizeTrip, pointAt } from "./geometry.js";
 import { corridorGrid, heatFrames, weatherAt } from "./forecast.js";
 import { rankRoutes, riskLevel, summarize } from "./risk.js";
@@ -22,7 +22,7 @@ export function exampleWeather([lat, lon], hour) {
 }
 
 async function exampleRoutes(reverse, signal) {
-  const response = await fetch(reverse ? "/example/routes-reverse.json" : "/example/routes.json", {signal});
+  const response = await fetch(assetPath(reverse ? "example/routes-reverse.json" : "example/routes.json"), {signal});
   if (!response.ok) throw new Error("The example routes could not be loaded.");
   const routes = await response.json();
   return routes.map(indexRoute);

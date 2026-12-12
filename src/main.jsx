@@ -15,7 +15,7 @@ import "./style.css";
 import TripForm from "./components/TripForm.jsx";
 import MapPanel from "./components/MapPanel.jsx";
 import { CheckpointLog, Dialog, RiskGuide, RouteCards } from "./components/Results.jsx";
-import { DENVER, SALT_LAKE, departureEpoch, findPlaces, localStamp } from "./lib/places.js";
+import { DENVER, SALT_LAKE, assetPath, departureEpoch, findPlaces, localStamp } from "./lib/places.js";
 import { examplePair, planTrip } from "./lib/planner.js";
 
 const field = (place) => ({ text: place.label, place });
@@ -140,7 +140,7 @@ function App() {
       <header className="topbar">
         <div className="topbar-inner">
           <a className="brand" href="#planner" aria-label="Haulcast route planner">
-            <img src="/favicon.svg" alt="" width="34" height="34" />
+            <img src={assetPath("favicon.svg")} alt="" width="34" height="34" />
             Haulcast
           </a>
           <span className="nav-divider" />
