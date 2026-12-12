@@ -1,0 +1,21 @@
+{
+  "places": {
+    "url": "https://geocoding-api.open-meteo.com/v1/search",
+    "ttl": 86400,
+    "fixed": { "count": "15", "language": "en", "format": "json" }
+  },
+  "routes": {
+    "url": "https://valhalla1.openstreetmap.de/route",
+    "ttl": 21600,
+    "fixed": { "costing": "truck", "units": "miles", "directions_type": "maneuvers" }
+  },
+  "weather": {
+    "url": "https://api.open-meteo.com/v1/forecast",
+    "ttl": 1800,
+    "fixed": {
+      "hourly": "wind_speed_10m,rain,showers,snowfall,temperature_2m",
+      "wind_speed_unit": "mph", "temperature_unit": "fahrenheit",
+      "precipitation_unit": "inch", "timezone": "GMT", "timeformat": "unixtime"
+    }
+  }
+}
