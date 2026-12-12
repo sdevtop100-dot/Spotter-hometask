@@ -2,6 +2,8 @@
 
 Haulcast compares truck routes using the weather a driver is expected to encounter along the way. Enter the origin, destination, local departure time, cargo weight, and checkpoint spacing. Select a route or checkpoint on the map to inspect the forecast behind its ranking.
 
+[Open the hosted planner](https://sdevtop100-dot.github.io/Spotter-hometask/) ? [Download the 6 min 21 sec walkthrough](https://github.com/sdevtop100-dot/Spotter-hometask/releases/download/v1.0.0/Haulcast-walkthrough.mp4)
+
 ## Try a trip
 
 The planner opens with three recorded truck paths from Denver to Salt Lake City and illustrative weather. The sample works offline after the app assets load. Select **Live forecast** for current provider data. Entering a different city pair also uses live planning.
@@ -83,6 +85,8 @@ npm run build
 Tests cover threshold equality, load overrides, route ranking, incomplete weather, final partial intervals, maneuver-time interpolation, origin time zones, route deduplication, gateway validation, caching, and upstream failures.
 
 ## Deployment
+
+The GitHub Pages edition runs the React planner and calls the public data providers directly. Both editions use the same ETA sampling and recommendation engine. The default local and container builds use the Django gateway.
 
 The multi-stage Dockerfile builds the React client and serves it with Django and Waitress. Configure `DJANGO_ALLOWED_HOSTS` with the deployed hostname and set `DJANGO_SECRET_KEY` for production. The process reads `PORT` and defaults to 8000. Render deployments automatically allow the assigned Render hostname. [Deploy this repository on Render](https://render.com/deploy?repo=https://github.com/sdevtop100-dot/Spotter-hometask)
 
