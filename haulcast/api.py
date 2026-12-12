@@ -5,7 +5,7 @@ import math
 from datetime import date
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode, urlsplit
 from urllib.request import Request, urlopen
 
 from django.conf import settings
@@ -41,7 +41,7 @@ def provider_url(service, data):
     elif service == "routes":
         points = coordinates(data.get("points"), 2, 3)
         params["locations"] = [{"lat": lat, "lon": lon} for lat, lon in points]
-        if len(points) == 2:
+        if len(points) == 2 and not data.get("single"):
             params["alternates"] = 2
         params = {"json": json.dumps(params, separators=(",", ":"))}
     else:
@@ -72,7 +72,12 @@ def gateway(request, service):
     result = cache.get(key)
     if result is None:
         try:
-            req = Request(url, headers={"User-Agent": "Haulcast/1.0 (truck weather planner)", "Accept": "application/json"})
+            headers = {"User-Agent": "Haulcast/1.0 (truck weather planner)", "Accept": "application/json"}
+            if service == "routes":
+                body = parse_qs(urlsplit(url).query)["json"][0].encode()
+                req = Request(PROVIDERS[service]["url"], data=body, headers={**headers, "Content-Type": "application/json"})
+            else:
+                req = Request(url, headers=headers)
             with urlopen(req, timeout=30) as resp:
                 content = resp.read(12_000_001)
             if len(content) > 12_000_000:
