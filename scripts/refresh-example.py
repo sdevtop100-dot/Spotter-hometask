@@ -76,10 +76,11 @@ def geometry(trip):
     return points, times
 
 
-def routes():
+def routes(reverse=False):
     result = []
+    start, finish = (SALT_LAKE, DENVER) if reverse else (DENVER, SALT_LAKE)
     for name, corridor, via in CORRIDORS:
-        body = {"locations": [{"lat": p[0], "lon": p[1]} for p in (DENVER, via, SALT_LAKE)],
+        body = {"locations": [{"lat": p[0], "lon": p[1]} for p in (start, via, finish)],
                 "costing": "truck", "units": "miles", "directions_type": "maneuvers"}
         raw = json.loads(fetch("https://valhalla1.openstreetmap.de/route", body, post=True))
         trip = raw["trip"]
@@ -88,7 +89,8 @@ def routes():
                        "miles": trip["summary"]["length"], "seconds": trip["summary"]["time"]})
         print(name, len(coords), "shape points", flush=True)
         time.sleep(1.2)
-    (OUT / "routes.json").write_text(json.dumps(result, separators=(",", ":")), encoding="utf-8")
+    filename = "routes-reverse.json" if reverse else "routes.json"
+    (OUT / filename).write_text(json.dumps(result, separators=(",", ":")), encoding="utf-8")
 
 
 def basemap():
@@ -109,7 +111,10 @@ def basemap():
 
 
 if __name__ == "__main__":
-    if "--map-only" not in sys.argv:
+    if "--reverse-only" in sys.argv:
+        routes(reverse=True)
+    elif "--map-only" not in sys.argv:
         routes()
-    if "--routes-only" not in sys.argv:
+        routes(reverse=True)
+    if "--routes-only" not in sys.argv and "--reverse-only" not in sys.argv:
         basemap()

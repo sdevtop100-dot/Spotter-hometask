@@ -22,11 +22,10 @@ export function exampleWeather([lat, lon], hour) {
 }
 
 async function exampleRoutes(reverse, signal) {
-  const response = await fetch("/example/routes.json", {signal});
+  const response = await fetch(reverse ? "/example/routes-reverse.json" : "/example/routes.json", {signal});
   if (!response.ok) throw new Error("The example routes could not be loaded.");
   const routes = await response.json();
-  return routes.map(r => indexRoute(reverse ? {...r, coords:[...r.coords].reverse(),
-    times:[...r.times].reverse().map(t => r.times.at(-1) - t)} : r));
+  return routes.map(indexRoute);
 }
 
 async function liveRoutes(origin, destination, signal) {
