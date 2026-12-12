@@ -30,6 +30,13 @@ jobs:
       - run: python manage.py test haulcast
       - name: Build the public preview
         run: npm run build -- --mode pages --base "/${{ github.event.repository.name }}/"
+      - name: Assemble the walkthrough
+        run: |
+          mkdir -p dist/client/walkthrough
+          cp docs/walkthrough.html dist/client/walkthrough/index.html
+          curl --fail --location --retry 3 --silent --show-error \
+            https://github.com/sdevtop100-dot/Spotter-hometask/releases/download/v1.0.0/Haulcast-walkthrough.mp4 \
+            --output dist/client/walkthrough/Haulcast-walkthrough.mp4
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist/client

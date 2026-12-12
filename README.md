@@ -3,7 +3,7 @@
 Haulcast compares truck routes using the weather a driver is expected to encounter along the way. Enter the origin, destination, local departure time, cargo weight, and checkpoint spacing. Select a route or checkpoint on the map to inspect the forecast behind its ranking.
 
 - [Open the hosted planner](https://sdevtop100-dot.github.io/Spotter-hometask/)
-- [Download the 6 min 21 sec walkthrough](https://github.com/sdevtop100-dot/Spotter-hometask/releases/download/v1.0.0/Haulcast-walkthrough.mp4)
+- [Watch the 6 min 21 sec walkthrough](https://sdevtop100-dot.github.io/Spotter-hometask/walkthrough/)
 
 ## Try a trip
 
