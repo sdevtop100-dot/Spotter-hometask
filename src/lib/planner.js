@@ -35,7 +35,9 @@ async function liveRoutes(origin, destination, signal) {
     if (!trip?.legs) return;
     const r = indexRoute(normalizeTrip(trip));
     if (routes.length && (r.miles > routes[0].miles*1.95 + 10 || !distinctRoute(r, routes))) return;
-    routes.push({...r, name:name || r.name, corridor:corridor || (routes.length ? "Alternate corridor" : "Direct corridor")});
+    const unused = r.highways.find(highway => routes.every(existing => existing.name !== highway));
+    const label = name || unused || (routes.length ? r.name + " · Alt " + routes.length : r.name);
+    routes.push({...r, name:label, corridor:corridor || (routes.length ? "Alternate corridor " + routes.length : "Direct corridor")});
   };
   if (examplePair(origin, destination)) {
     const vias = [[[41.7911,-107.2387],"I-80","Northern corridor"],[[40.4555,-109.5287],"US-40","Central corridor"],[[39.0714,-108.5513],"I-70","Southern corridor"]];

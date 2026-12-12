@@ -62,8 +62,10 @@ export function normalizeTrip(trip) {
       times.push(legTimes[i]);
     }
   }
-  const name = [...roads].sort((a, b) => b[1] - a[1])[0]?.[0]?.replace(/^(I|US) (\d)/, "$1-$2") ?? "Truck route";
-  return {coords, times, name, miles: trip.summary.length, seconds: trip.summary.time};
+  const highways = [...roads].sort((a, b) => b[1] - a[1]).map(([street]) =>
+    street.replace(/^(I|US) (\d)/, "$1-$2").replace(/^(\w+-?\d+) (North|South|East|West)$/i, "$1"));
+  return {coords, times, name:highways[0] ?? "Truck route", highways,
+    miles: trip.summary.length, seconds: trip.summary.time};
 }
 
 export function indexRoute(route) {
