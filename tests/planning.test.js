@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { riskLevel, summarize, rankRoutes } from "../src/lib/risk.js";
-import { indexRoute, checkpoints } from "../src/lib/geometry.js";
+import { indexRoute, checkpoints, distinctRoute } from "../src/lib/geometry.js";
 import { weatherAt } from "../src/lib/forecast.js";
 import { departureEpoch } from "../src/lib/places.js";
 
@@ -49,4 +49,13 @@ test("departure uses the origin timezone through DST gaps and folds", () => {
   assert.equal(new Date(departureEpoch("2026-03-08T03:30","America/Denver")).toISOString(),"2026-03-08T09:30:00.000Z");
   assert.throws(()=>departureEpoch("2026-03-08T02:30","America/Denver"));
   assert.equal(new Date(departureEpoch("2026-11-01T01:30","America/Denver")).toISOString(),"2026-11-01T07:30:00.000Z");
+});
+
+test("overlapping long-haul alternatives are compared against road segments", () => {
+  const route=coords=>indexRoute({coords,miles:2100,seconds:90000});
+  const direct=route([[33,-116],[33,-100],[33,-83]]);
+  const same=route([[33,-116],[33,-110],[33,-100],[33,-90],[33,-83]]);
+  const alternate=route([[33,-116],[35,-101],[33,-83]]);
+  assert.equal(distinctRoute(same,[direct]),false);
+  assert.equal(distinctRoute(alternate,[direct]),true);
 });

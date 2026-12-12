@@ -100,9 +100,18 @@ export function checkpoints(route, interval, departure) {
 export function distinctRoute(candidate, routes) {
   const samples = Array.from({length: 21}, (_, i) => pointAt(candidate, candidate.miles * i / 20).coord);
   return routes.every(other => {
-    const otherPoints = Array.from({length: 101}, (_, i) => pointAt(other, other.miles * i / 100).coord);
     const tolerance = Math.max(0.35, Math.min(5, candidate.miles * 0.012));
-    const unique = samples.filter(p => otherPoints.every(q => distance(p, q) > tolerance));
+    const unique = samples.filter(point => {
+      const lonScale = Math.cos(point[0] * RAD);
+      for (let i = 1; i < other.coords.length; i++) {
+        const a = other.coords[i - 1], b = other.coords[i];
+        const dx = (b[1] - a[1]) * lonScale, dy = b[0] - a[0];
+        const x = (point[1] - a[1]) * lonScale, y = point[0] - a[0];
+        const t = Math.max(0, Math.min(1, (x * dx + y * dy) / (dx * dx + dy * dy || 1)));
+        if (Math.hypot(x - t * dx, y - t * dy) * RAD * EARTH_MILES <= tolerance) return false;
+      }
+      return true;
+    });
     return unique.length >= 2;
   });
 }
